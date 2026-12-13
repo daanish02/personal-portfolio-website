@@ -9,185 +9,239 @@ import skillsData from '../data/skills.json';
 
 const top5Projects = projectsData.slice(0, 5);
 const remainingProjects = projectsData.slice(5);
+
+// Skills are grouped here by name. New skills not listed fall into "More".
+const groups: Record<string, string[]> = {
+    'AI & agents': ['Multi-agent systems', 'RAG', 'LLM evals', 'Prompt & skill design', 'LangGraph', 'deepagents', 'MCP', 'LangChain', 'Claude Agents SDK', 'Pinecone', 'Hugging Face', 'PyTorch', 'Scikit-learn', 'MLFlow'],
+    'Backend & data': ['Python', 'FastAPI', 'Django', 'Flask', 'PostgreSQL', 'MySQL', 'SQL Server', 'Supabase', 'Redis', 'Pydantic', 'Pandas', 'NumPy', 'Power BI'],
+    'Frontend': ['TypeScript', 'JavaScript', 'Next.js', 'Tailwind'],
+    'Cloud & infrastructure': ['AWS', 'Azure', 'Docker', 'Kubernetes', 'Terraform', 'Ansible', 'Linux', 'CI/CD', 'Grafana', 'Prometheus', 'OpenTelemetry', 'Git', 'Bash'],
+    'Engineering practice': ['System design', 'Multi-tenant architecture', 'Access control', 'Observability'],
+};
+const byName = new Map(skillsData.skills.map(s => [s.name, s]));
+const used = new Set<string>();
+const skillGroups = Object.entries(groups).map(([label, names]) => {
+    const items = names.map(n => byName.get(n)).filter(Boolean) as typeof skillsData.skills;
+    items.forEach(i => used.add(i.name));
+    return { label, items };
+});
+const rest = skillsData.skills.filter(s => !used.has(s.name));
+if (rest.length) skillGroups.push({ label: 'More', items: rest });
 ---
 
 <div class="container">
 
-    <!-- Experience -->
-    <h2 class="label" id="experience">Experience</h2>
-    {experienceData.map(item => (
-        <ExpandableCard
-            title={item.title}
-            org={item.subtitle}
-            date={item.period}
-            overview={item.overview}
-            details={item.details}
-        />
-    ))}
-
-    <!-- Projects -->
-    <h2 class="label" id="projects">Projects</h2>
-    {top5Projects.map(item => (
-        <ExpandableCard
-            title={item.title}
-            date={item.period}
-            overview={item.overview}
-            details={item.details}
-        />
-    ))}
-    {remainingProjects.length > 0 && (
-        <details class="more-projects">
-            <summary class="more-summary">
-                <span class="more-chev" aria-hidden="true">›</span>
-                <span class="more-label">{remainingProjects.length} more projects</span>
-            </summary>
-            <div class="more-body">
-                {remainingProjects.map(item => (
-                    <ExpandableCard
-                        title={item.title}
-                        date={item.period}
-                        overview={item.overview}
-                        details={item.details}
-                    />
-                ))}
-            </div>
-        </details>
-    )}
-
-    <!-- Credentials -->
-    <h2 class="label" id="credentials">Credentials</h2>
-    {certificationsData.map(item => (
-        <ExpandableCard
-            title={item.title}
-            org={item.issuer}
-            date={item.date}
-            overview={item.overview}
-            details={item.details}
-        />
-    ))}
-
-    <!-- Education -->
-    <h2 class="label" id="education">Education</h2>
-    {educationData.map(item => (
-        <div class="edu-entry">
-            <div class="edu-row">
-                <h3 class="edu-degree">{item.degree}</h3>
-                <span class="edu-date">{item.period}</span>
-            </div>
-            <div class="edu-institution">{item.institution}</div>
-            {item.gpa && <div class="edu-gpa">{item.gpa}</div>}
+    <section class="section" aria-labelledby="experience">
+        <h2 class="section-title reveal" id="experience">Experience</h2>
+        <div class="section-body">
+            {experienceData.map(item => (
+                <ExpandableCard
+                    title={item.title}
+                    org={item.subtitle}
+                    date={item.period}
+                    bullets={item.bullets}
+                    links={item.links}
+                />
+            ))}
         </div>
-    ))}
+    </section>
 
-    <!-- Leadership -->
-    <h2 class="label" id="leadership">Voluntary Work</h2>
-    {activitiesData.map(item => (
-        <ExpandableCard
-            title={item.title}
-            org={item.organization}
-            date={item.period}
-            overview={item.overview}
-            details={item.details}
-        />
-    ))}
+    <section class="section" aria-labelledby="projects">
+        <h2 class="section-title reveal" id="projects">Projects</h2>
+        <div class="section-body">
+            {top5Projects.map(item => (
+                <ExpandableCard
+                    title={item.title}
+                    date={item.period}
+                    bullets={item.bullets}
+                    links={item.links}
+                />
+            ))}
+            {remainingProjects.length > 0 && (
+                <details class="more-projects">
+                    <summary class="more-summary">
+                        <span class="more-chev" aria-hidden="true">›</span>
+                        <span>{remainingProjects.length} more projects</span>
+                    </summary>
+                    <div class="more-body">
+                        {remainingProjects.map(item => (
+                            <ExpandableCard
+                                title={item.title}
+                                date={item.period}
+                                bullets={item.bullets}
+                                links={item.links}
+                            />
+                        ))}
+                    </div>
+                </details>
+            )}
+        </div>
+    </section>
 
-    <!-- Skills -->
-    <h2 class="label" id="skills">Skills</h2>
-    <div class="techCloud skillsCloud">
-        {skillsData.skills.map(skill => (
-            <span class="techTag">
-                {skill.icon && <img src={skill.icon} alt={skill.name} loading="lazy" width="14" height="14" onerror="this.style.display='none'" />}
-                {skill.name}
-            </span>
-        ))}
-    </div>
+    <section class="section" aria-labelledby="credentials">
+        <h2 class="section-title reveal" id="credentials">Credentials</h2>
+        <div class="section-body">
+            {certificationsData.map(item => (
+                <ExpandableCard
+                    title={item.title}
+                    org={item.issuer}
+                    date={item.date}
+                    bullets={item.bullets}
+                    links={item.links}
+                />
+            ))}
+        </div>
+    </section>
+
+    <section class="section" aria-labelledby="education">
+        <h2 class="section-title reveal" id="education">Education</h2>
+        <div class="section-body">
+            {educationData.map(item => (
+                <div class="edu-entry reveal">
+                    <div class="edu-row">
+                        <h3 class="edu-degree">{item.degree}</h3>
+                        <span class="edu-date">{item.period}</span>
+                    </div>
+                    <div class="edu-institution">{item.institution}</div>
+                    {item.gpa && <div class="edu-gpa">{item.gpa}</div>}
+                </div>
+            ))}
+        </div>
+    </section>
+
+    <section class="section" aria-labelledby="leadership">
+        <h2 class="section-title reveal" id="leadership">Voluntary Work</h2>
+        <div class="section-body">
+            {activitiesData.map(item => (
+                <ExpandableCard
+                    title={item.title}
+                    org={item.organization}
+                    date={item.period}
+                    bullets={item.bullets}
+                    links={item.links}
+                />
+            ))}
+        </div>
+    </section>
+
+    <section class="section" aria-labelledby="skills">
+        <h2 class="section-title reveal" id="skills">Skills</h2>
+        <div class="section-body">
+            {skillGroups.map(group => (
+                <div class="skill-group reveal">
+                    <h3 class="skill-group-title">{group.label}</h3>
+                    <div class="techCloud">
+                        {group.items.map(skill => (
+                            <span class="techTag">
+                                {skill.icon && <img class={skill.dark ? 'dark' : ''} src={skill.icon} alt="" loading="lazy" width="16" height="16" onerror="this.style.display='none'" />}
+                                {skill.name}
+                            </span>
+                        ))}
+                    </div>
+                </div>
+            ))}
+        </div>
+    </section>
 
 </div>
 
 <style>
-.edu-entry {
-    border-left: 1px solid var(--line);
-    padding: 6px 0 6px 18px;
-    margin-bottom: 16px;
-}
+.edu-entry { padding-bottom: 32px; }
 
 .edu-row {
     display: flex;
     align-items: baseline;
     justify-content: space-between;
-    gap: 12px;
+    gap: 4px 16px;
     flex-wrap: wrap;
 }
 
 .edu-degree {
+    text-wrap: wrap;
     font-weight: 600;
     color: var(--text);
-    font-size: 15px;
+    font-size: 21px;
+    letter-spacing: -0.015em;
+    line-height: 1.3;
 }
 
 .edu-date {
     font-family: var(--font-mono);
-    font-size: 12px;
+    font-size: 13px;
     color: var(--dim);
     white-space: nowrap;
-    flex-shrink: 0;
 }
 
 .edu-institution {
     color: var(--muted);
-    font-size: 14px;
-    margin-top: 3px;
+    font-size: 16.5px;
+    margin-top: 6px;
 }
 
 .edu-gpa {
     font-family: var(--font-mono);
-    font-size: 12px;
+    font-size: 13px;
     color: var(--accent);
-    margin-top: 4px;
+    margin-top: 6px;
 }
 
-.more-projects {
-    border-left: 1px solid var(--line);
-    padding: 2px 0 2px 18px;
-    margin-bottom: 6px;
-}
+.more-projects { margin-top: 4px; }
 
 .more-summary {
     cursor: pointer;
     list-style: none;
-    display: flex;
-    align-items: baseline;
+    display: inline-flex;
+    align-items: center;
     gap: 8px;
-    padding: 6px 0;
-    outline: none;
+    padding: 12px 0;
+    color: var(--accent);
+    font-size: 15px;
+    font-weight: 500;
+    user-select: none;
+    transition: transform 160ms var(--ease-out), color var(--transition-fast);
 }
-
 .more-summary::-webkit-details-marker { display: none; }
-
-.more-summary:focus-visible {
-    outline: 2px solid var(--accent);
-    outline-offset: 3px;
-    border-radius: 2px;
-}
+.more-summary:hover { color: #fcd34d; }
+.more-summary:active { transform: scale(0.97); transition-duration: 80ms; }
 
 .more-chev {
-    font-family: var(--font-mono);
-    color: var(--dim);
-    transition: transform 0.2s;
-    font-size: 12px;
-    flex-shrink: 0;
+    display: inline-block;
+    font-size: 18px;
+    line-height: 1;
+    transition: transform 380ms var(--ease-out);
 }
-
 .more-projects[open] .more-chev { transform: rotate(90deg); }
 
-.more-label {
-    font-family: var(--font-mono);
-    font-size: 11px;
-    color: var(--accent);
-    border: 1px solid var(--accent-dim);
-    border-radius: 3px;
-    padding: 1px 6px;
+.more-body { margin-top: 20px; }
+
+.skill-group { margin-bottom: 32px; }
+
+.skill-group-title {
+    font-size: 15px;
+    font-weight: 500;
+    color: var(--muted);
+    margin-bottom: 12px;
 }
 
-.more-body { margin-top: 6px; }
+.techCloud {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.techTag {
+    font-size: 14.5px;
+    color: var(--text);
+    background: var(--raised);
+    border-radius: 6px;
+    padding: 6px 12px;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    transition: background var(--transition-fast), transform 160ms var(--ease-out);
+}
+.techTag:hover { background: #1E2430; transform: translateY(-1px); }
+.techTag img { width: 16px; height: 16px; object-fit: contain; flex-shrink: 0; filter: brightness(0) invert(0.72); transition: filter var(--transition-fast); }
+.techTag:hover img { filter: none; }
+.techTag:hover img.dark { filter: brightness(0) invert(0.92); }
 </style>

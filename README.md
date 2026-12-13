@@ -4,7 +4,7 @@ Personal portfolio website built with [Astro](https://astro.build). Live at [dan
 
 ## Stack
 
-- [Astro 5](https://astro.build) — static site generator
+- [Astro 5](https://astro.build) - static site generator
 - TypeScript
 - Deployed via GitHub Actions to GitHub Pages
 

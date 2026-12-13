@@ -3,313 +3,272 @@
     "id": "project-mast",
     "title": "MAST Metacognitive Monitoring for Agentic Software Development",
     "period": "2026",
-    "overview": "Non-intrusive observer layer for LangGraph multi-agent systems that detects 7 behavioral failure signatures and auto-recovers via checkpoint rollback — 100% task completion across 24 benchmark runs.",
-    "details": {
-      "approach": "ObserverEngine evaluates 7 MAST failure signatures (stagnation, tool loops, context overload, role violations, etc.) over a sliding event window; when a signature persists above threshold, injects a natural-language recovery hint and restores the LangGraph MemorySaver checkpoint to the last stable state. Attaches asynchronously without modifying agent prompts, roles, or tool definitions.",
-      "impact": "100% task completion across 12 matched observer/baseline pairs; event-count reduction in 7/12 cases (median −14 events); up to 69% token savings on longer runs.",
-      "skills": [
-        "Python",
-        "LangGraph",
-        "LangChain",
-        "OpenAI",
-        "Multi-agent Systems",
-        "Observer Pattern"
-      ],
-      "links": [
-        {
-          "label": "GitHub",
-          "url": "https://github.com/daanish02/mast-meta-observer"
-        }
-      ]
-    }
+    "bullets": [
+      {
+        "what": "Built a non-intrusive observer layer for LangGraph multi-agent systems",
+        "how": "that scores 7 MAST failure signatures (stagnation, tool loops, context overload, role violations) over a sliding event window and, when one persists, injects a recovery hint and rolls back to the last stable checkpoint,",
+        "why": "reaching 100% task completion across 12 matched observer/baseline pairs."
+      },
+      {
+        "what": "Attached the observer asynchronously",
+        "how": "without modifying agent prompts, roles or tool definitions,",
+        "why": "cutting event counts in 7 of 12 cases (median −14) and saving up to 69% of tokens on longer runs."
+      }
+    ],
+    "skills": ["Python", "LangGraph", "LangChain", "OpenAI", "Multi-agent Systems", "Observer Pattern"],
+    "links": [{ "label": "GitHub", "url": "https://github.com/daanish02/mast-meta-observer" }]
   },
   {
     "id": "project-tablelens",
-    "title": "Table Lens — Natural Language Business Intelligence",
+    "title": "Table Lens - Natural Language Business Intelligence",
     "period": "2026",
-    "overview": "Full-stack BI tool that lets users query databases in plain English — multi-agent pipeline handles schema discovery, SQL generation, result interpretation, and chart creation end-to-end.",
-    "details": {
-      "approach": "Multi-agent architecture with specialized agents per task: schema discovery over enterprise-scale databases, SQL generation and validation, plain-English result summarization, and chart generation from natural-language descriptions. Read-only access with rate-limiting; Next.js frontend with ECharts for saved dashboards; Supabase (Postgres + pgvector) for storage.",
-      "impact": "Demo runs against a production-grade property and casualty insurance database — 50 tables, 2,215 columns, 5 million rows — deliberately chosen to stress-test inconsistent naming and denormalized schemas. 80+ automated tests.",
-      "skills": [
-        "Python",
-        "FastAPI",
-        "LangChain",
-        "Next.js",
-        "Supabase",
-        "PostgreSQL",
-        "pgvector",
-        "ECharts",
-        "OpenRouter"
-      ],
-      "links": [
-        { "label": "GitHub", "url": "https://github.com/daanish02/table-lens" },
-        { "label": "Live", "url": "https://table-lens.danish-ahmed.com/" }
-      ]
-    }
+    "bullets": [
+      {
+        "what": "Built a full-stack BI tool where a multi-agent pipeline handles schema discovery, SQL generation and validation, result summarization and chart creation end-to-end,",
+        "why": "so users can query databases in plain English."
+      },
+      {
+        "what": "Stress-tested it on a production-grade property and casualty insurance database",
+        "how": "of 50 tables, 2,215 columns and 5 million rows with inconsistent naming and denormalized schemas,",
+        "why": "backed by 80+ automated tests."
+      },
+      {
+        "what": "Shipped it with read-only, rate-limited database access,",
+        "how": "a Next.js frontend with ECharts dashboards, and Supabase (Postgres + pgvector) storage."
+      }
+    ],
+    "skills": ["Python", "FastAPI", "LangChain", "Next.js", "Supabase", "PostgreSQL", "pgvector", "ECharts", "OpenRouter"],
+    "links": [
+      { "label": "GitHub", "url": "https://github.com/daanish02/table-lens" },
+      { "label": "Live", "url": "https://table-lens.danish-ahmed.com/" }
+    ]
   },
   {
     "id": "project-nizam",
-    "title": "Nizam — AI Operating System",
+    "title": "Nizam - AI Operating System",
     "period": "2026",
-    "overview": "Private AI operating system on a live VPS — 10 autonomous agents each own a domain of personal life or business, controlled entirely through Discord.",
-    "details": {
-      "approach": "10 agents, 3 layers: personal layer (sysadmin, knowledge curator, personal assistant), a dedicated researcher agent for multi-source due diligence, an investor agent with IBKR read access and compliance-aligned screening, and a business C-suite (Chief of Staff, CFO, COO, CTO, CMO). Each calls domain-specific MCP servers backed by PostgreSQL + pgvector; all LLM calls route through LiteLLM + Redis to OpenRouter — models are plug-and-play. Knowledge vault ingests from multiple sources with approval-gated writes. Full observability via Prometheus, Grafana, Loki, and LangFuse.",
-      "impact": "One VPS, one Discord server — complete personal and business operating layer covering infrastructure, knowledge curation, finance, habits, tasks, research, investment due diligence, and a full business C-suite.",
-      "skills": [
-        "Python",
-        "MCP",
-        "Hermes",
-        "LiteLLM",
-        "PostgreSQL",
-        "pgvector",
-        "Redis",
-        "Discord",
-        "Prometheus",
-        "Grafana",
-        "Loki",
-        "OpenRouter"
-      ],
-      "links": [
-        { "label": "GitHub", "url": "https://github.com/daanish02/nizam-os" }
-      ]
-    }
+    "bullets": [
+      {
+        "what": "Built a private AI operating system on a live VPS with 10 autonomous agents",
+        "how": "across three layers: personal (sysadmin, knowledge curator, assistant), a researcher plus an investor agent with IBKR read access and compliance-aligned screening, and a business C-suite (Chief of Staff, CFO, COO, CTO, CMO),",
+        "why": "all controlled through a single Discord server."
+      },
+      {
+        "what": "Routed every LLM call through LiteLLM and Redis to OpenRouter,",
+        "how": "with domain-specific MCP servers on PostgreSQL + pgvector,",
+        "why": "so models are plug-and-play."
+      },
+      {
+        "what": "Added full observability",
+        "how": "with Prometheus, Grafana, Loki and LangFuse, and approval-gated writes into the knowledge vault."
+      }
+    ],
+    "skills": ["Python", "MCP", "Hermes", "LiteLLM", "PostgreSQL", "pgvector", "Redis", "Discord", "Prometheus", "Grafana", "Loki", "OpenRouter"],
+    "links": [{ "label": "GitHub", "url": "https://github.com/daanish02/nizam-os" }]
   },
   {
     "id": "project-nlnosql",
-    "title": "NL for NoSQL — Natural Language Query Agent",
+    "title": "NL for NoSQL - Natural Language Query Agent",
     "period": "2026",
-    "overview": "Agentic chatbot that lets users query a MongoDB Atlas database in plain English, combining vector search, full-text search, and document retrieval in a stateful ReAct loop.",
-    "details": {
-      "approach": "LangGraph StateGraph orchestrates an LLM agent over three tools — semantic plot vector search, Atlas full-text title search, and full document retrieval — with MongoDBSaver checkpointing full conversation state and MongoDBStore persisting long-term user memory across sessions. Dual interface: Streamlit web UI and terminal CLI.",
-      "impact": "Fully stateful multi-turn querying over the sample_mflix dataset; agent autonomously selects the right retrieval strategy per question without user knowledge of query syntax.",
-      "skills": [
-        "Python",
-        "LangGraph",
-        "LangChain",
-        "MongoDB Atlas",
-        "Vector Search",
-        "OpenAI",
-        "Streamlit"
-      ],
-      "links": [
-        {
-          "label": "GitHub",
-          "url": "https://github.com/daanish02/nl-for-nosql"
-        }
-      ]
-    }
+    "bullets": [
+      {
+        "what": "Built an agentic chatbot that queries MongoDB Atlas in plain English",
+        "how": "with a LangGraph ReAct loop over three tools: semantic plot vector search, full-text title search and full document retrieval,",
+        "why": "so the agent picks the right retrieval strategy itself, with no query syntax needed."
+      },
+      {
+        "what": "Kept state across turns and sessions",
+        "how": "with MongoDBSaver checkpointing conversations and MongoDBStore holding long-term user memory, behind a Streamlit UI and a terminal CLI."
+      }
+    ],
+    "skills": ["Python", "LangGraph", "LangChain", "MongoDB Atlas", "Vector Search", "OpenAI", "Streamlit"],
+    "links": [{ "label": "GitHub", "url": "https://github.com/daanish02/nl-for-nosql" }]
   },
   {
     "id": "project-resumate",
-    "title": "Resumate — AI Job Application System",
+    "title": "Resumate - AI Job Application System",
     "period": "2025",
-    "overview": "CLI job application tracker with AI-powered ATS scoring, tailored resume and cover letter generation, and full Google Cloud sync.",
-    "details": {
-      "approach": "Typer and Rich CLI with Pydantic-validated schemas across five modules: application tracking with status pipeline and stats dashboard, ATS fit scoring against job descriptions, tailored resume and cover letter generation across multiple tones, skill gap analysis with learning path generation, and Google Sheets/Docs/Drive sync via OAuth2.",
-      "impact": "End-to-end pipeline from tracking applications to generating tailored documents and syncing them to cloud storage — covering the full job search workflow in one tool.",
-      "skills": [
-        "Python",
-        "Typer",
-        "OpenAI",
-        "Pydantic",
-        "Google Cloud APIs",
-        "Rich"
-      ],
-      "links": []
-    }
+    "bullets": [
+      {
+        "what": "Built a CLI job application tracker",
+        "how": "with Typer, Rich and Pydantic-validated schemas across five modules: status pipeline and stats, ATS fit scoring, tailored resume and cover letter generation, skill gap analysis, and Google Sheets/Docs/Drive sync via OAuth2,",
+        "why": "covering the full job search workflow in one tool."
+      }
+    ],
+    "skills": ["Python", "Typer", "OpenAI", "Pydantic", "Google Cloud APIs", "Rich"],
+    "links": []
   },
   {
     "id": "project-1",
-    "title": "SignWave — Real-Time Sign Language Recognition",
+    "title": "SignWave - Real-Time Sign Language Recognition",
     "period": "2024",
-    "overview": "Wearable sensor glove that translates ASL hand gestures into speech in real time — 98% classification accuracy with sub-second end-to-end latency.",
-    "details": {
-      "approach": "Flex and IMU sensors embedded in a glove capture finger bend angles and wrist orientation on an ESP32, streaming raw motion data over WebSockets to a cloud-hosted Random Forest classifier trained on labelled gesture sequences. Classified output is passed to a text-to-speech engine and played back in real time, closing the loop from gesture to spoken word without any manual trigger.",
-      "impact": "98% classification accuracy across the ASL gesture set with sub-second latency from gesture to speech; end-to-end pipeline runs on commodity hardware with no GPU.",
-      "skills": [
-        "ESP32",
-        "Python",
-        "Random Forest",
-        "WebSockets",
-        "IoT",
-        "Scikit-learn",
-        "Text-to-Speech"
-      ],
-      "links": [
-        { "label": "GitHub", "url": "https://github.com/daanish02/SignWave" }
-      ]
-    }
+    "bullets": [
+      {
+        "what": "Built a sensor glove that turns ASL gestures into speech in real time",
+        "how": "with flex and IMU sensors on an ESP32 streaming over WebSockets to a cloud-hosted Random Forest classifier feeding a text-to-speech engine,",
+        "why": "reaching 98% accuracy with sub-second latency on commodity hardware, no GPU."
+      }
+    ],
+    "skills": ["ESP32", "Python", "Random Forest", "WebSockets", "IoT", "Scikit-learn", "Text-to-Speech"],
+    "links": [{ "label": "GitHub", "url": "https://github.com/daanish02/SignWave" }]
   },
   {
     "id": "project-lastmile",
     "title": "Last-Mile Delivery Optimization",
     "period": "2025",
-    "overview": "SQL-driven diagnostic study on a large last-mile delivery dataset isolating peak-hour delay patterns, with a clustering-based batching simulation to estimate dispatch efficiency gains.",
-    "details": {
-      "approach": "PostgreSQL CTEs, window functions, and grouped diagnostics decompose delays by hour, traffic density, weather, and city; dataset split into a star schema (rider, city, vehicle, route dimensions + delivery fact table). K-Means clustering over geospatial order points with time-window constraints simulates batch dispatch. Power BI report for executive storytelling.",
-      "impact": "Peak-hour bottleneck patterns fully evidenced across operational dimensions; batching simulation produced directional efficiency gain estimates under available data constraints.",
-      "skills": [
-        "PostgreSQL",
-        "Python",
-        "KMeans",
-        "Power BI",
-        "SQL",
-        "Geospatial Analysis"
-      ],
-      "links": []
-    }
+    "bullets": [
+      {
+        "what": "Diagnosed peak-hour delivery delays",
+        "how": "with PostgreSQL CTEs and window functions across hour, traffic, weather and city on a star schema,",
+        "why": "fully evidencing the bottleneck patterns."
+      },
+      {
+        "what": "Simulated batch dispatch",
+        "how": "with K-Means over geospatial order points and time-window constraints, reported in Power BI,",
+        "why": "yielding directional efficiency gain estimates."
+      }
+    ],
+    "skills": ["PostgreSQL", "Python", "KMeans", "Power BI", "SQL", "Geospatial Analysis"],
+    "links": []
   },
   {
     "id": "project-nids",
-    "title": "AI-Based Network Intrusion Detection System — Architecture Design",
+    "title": "AI-Based Network Intrusion Detection System - Architecture Design",
     "period": "2026",
-    "overview": "Architecture-centric design for a scalable AI NIDS that co-designs software design patterns with distributed microservices for production reliability.",
-    "details": {
-      "approach": "Combined creational, structural, and behavioral software design patterns (factory, decorator, strategy, observer) with microservices, event-driven messaging, and pipe-and-filter decomposition inside the detection path.",
-      "impact": "Implementation-ready architecture addressing four gaps in classical AI-NIDS — scalability, maintainability, extensibility, and adversarial robustness — with evaluation framework against NSL-KDD and CICIDS-class datasets.",
-      "skills": [
-        "Software Architecture",
-        "Design Patterns",
-        "Deep Learning",
-        "Microservices",
-        "Cybersecurity",
-        "Python"
-      ],
-      "links": [
-        { "label": "GitHub", "url": "https://github.com/daanish02/nids-ml" }
-      ]
-    }
+    "bullets": [
+      {
+        "what": "Designed an architecture for a scalable AI network intrusion detection system",
+        "how": "combining factory, decorator, strategy and observer patterns with microservices, event-driven messaging and pipe-and-filter detection,",
+        "why": "addressing scalability, maintainability, extensibility and adversarial robustness, with an evaluation plan against NSL-KDD and CICIDS-class datasets."
+      }
+    ],
+    "skills": ["Software Architecture", "Design Patterns", "Deep Learning", "Microservices", "Cybersecurity", "Python"],
+    "links": [{ "label": "GitHub", "url": "https://github.com/daanish02/nids-ml" }]
   },
   {
     "id": "project-4",
     "title": "Vision-based Autonomous Vehicle",
     "period": "2025",
-    "overview": "Computer-vision robot with real-time obstacle detection and point-to-point navigation.",
-    "details": {
-      "approach": "YOLOv5 on Jetson Nano fused with ultrasonic and IR sensors via Arduino and ESP32 for dynamic speed control.",
-      "impact": "Accurate point-to-point navigation in cluttered environments at real-time inference speed.",
-      "skills": [
-        "YOLOv5",
-        "Jetson Nano",
-        "Arduino",
-        "ESP32",
-        "Computer Vision"
-      ],
-      "links": [
-        {
-          "label": "GitHub",
-          "url": "https://github.com/daanish02/VALOR"
-        }
-      ]
-    }
+    "bullets": [
+      {
+        "what": "Built a computer-vision robot",
+        "how": "running YOLOv5 on a Jetson Nano, fused with ultrasonic and IR sensors via Arduino and ESP32 for dynamic speed control,",
+        "why": "for accurate point-to-point navigation in cluttered environments at real-time speed."
+      }
+    ],
+    "skills": ["YOLOv5", "Jetson Nano", "Arduino", "ESP32", "Computer Vision"],
+    "links": [{ "label": "GitHub", "url": "https://github.com/daanish02/VALOR" }]
   },
   {
     "id": "project-5",
     "title": "Blockchain-based Voting System",
     "period": "2025",
-    "overview": "Tamper-evident elections with homomorphic encryption preserving voter anonymity.",
-    "details": {
-      "approach": "Custom Python blockchain with homomorphic encryption for privacy-preserving vote validation and public auditability.",
-      "impact": "Verifiable, anonymous elections with a transparent and immutable audit trail.",
-      "skills": [
-        "Python",
-        "Blockchain",
-        "Cryptography",
-        "Homomorphic Encryption"
-      ],
-      "links": []
-    }
+    "bullets": [
+      {
+        "what": "Built a tamper-evident voting system",
+        "how": "on a custom Python blockchain with homomorphic encryption for privacy-preserving vote validation,",
+        "why": "giving verifiable, anonymous elections with an immutable audit trail."
+      }
+    ],
+    "skills": ["Python", "Blockchain", "Cryptography", "Homomorphic Encryption"],
+    "links": []
   },
   {
     "id": "project-6",
     "title": "Crop Recommendation System",
     "period": "2024",
-    "overview": "ML system recommending optimal crops using 30 years of agricultural data — 0.84 R².",
-    "details": {
-      "approach": "Cleaned and merged 30-year soil/climate datasets; trained regression models with Scikit-learn.",
-      "impact": "0.84 R² and top-5 crop predictions tailored to soil and climate conditions.",
-      "skills": ["Scikit-learn", "Pandas", "NumPy", "Regression Modeling"],
-      "links": [
-        { "label": "GitHub", "url": "https://github.com/daanish02/Croptopus" }
-      ]
-    }
+    "bullets": [
+      {
+        "what": "Built a crop recommendation system",
+        "how": "by cleaning and merging 30 years of soil and climate data and training Scikit-learn regression models,",
+        "why": "reaching 0.84 R² with top-5 crop predictions per soil and climate."
+      }
+    ],
+    "skills": ["Scikit-learn", "Pandas", "NumPy", "Regression Modeling"],
+    "links": [{ "label": "GitHub", "url": "https://github.com/daanish02/Croptopus" }]
   },
   {
     "id": "project-7",
     "title": "Smart Home Management System",
     "period": "2023",
-    "overview": "Voice-controlled IoT home automation with safety sensors.",
-    "details": {
-      "approach": "Integrated ESP32 with gas, smoke, and thermal sensors plus irrigation automation.",
-      "impact": "Enabled no-code automation for end-users at low cost.",
-      "skills": ["ESP32", "IoT", "Sensors", "Home Automation"],
-      "links": []
-    }
+    "bullets": [
+      {
+        "what": "Built a voice-controlled IoT home automation system",
+        "how": "integrating an ESP32 with gas, smoke and thermal sensors plus irrigation automation,",
+        "why": "enabling no-code automation for end-users at low cost."
+      }
+    ],
+    "skills": ["ESP32", "IoT", "Sensors", "Home Automation"],
+    "links": []
   },
   {
     "id": "project-8",
     "title": "CNC Handwriting Machine",
     "period": "2023",
-    "overview": "Two-axis CNC plotter replicating handwriting with sub-millimeter precision.",
-    "details": {
-      "approach": "G-code interpreter controlling stepper motors on a custom frame with 3D-printed parts.",
-      "impact": "Sub-millimeter drawing accuracy across text and freeform paths.",
-      "skills": ["CNC", "Arduino", "G-code", "Stepper Motors", "3D Printing"],
-      "links": []
-    }
+    "bullets": [
+      {
+        "what": "Built a two-axis CNC plotter that replicates handwriting",
+        "how": "with a G-code interpreter driving stepper motors on a custom frame of 3D-printed parts,",
+        "why": "reaching sub-millimeter accuracy across text and freeform paths."
+      }
+    ],
+    "skills": ["CNC", "Arduino", "G-code", "Stepper Motors", "3D Printing"],
+    "links": []
   },
   {
     "id": "project-9",
     "title": "Unmanned Person-Following Drone",
     "period": "2022",
-    "overview": "Vision-based quadcopter that autonomously tracks and follows a person.",
-    "details": {
-      "approach": "Jetson Nano + Pixhawk with real-time visual tracking for stable person-following behavior.",
-      "impact": "Stable real-time person-following behavior in open environments.",
-      "skills": ["Jetson Nano", "Pixhawk", "Computer Vision", "Drone Control"],
-      "links": []
-    }
+    "bullets": [
+      {
+        "what": "Built a vision-based quadcopter that follows a person autonomously",
+        "how": "using a Jetson Nano and Pixhawk with real-time visual tracking,",
+        "why": "for stable person-following in open environments."
+      }
+    ],
+    "skills": ["Jetson Nano", "Pixhawk", "Computer Vision", "Drone Control"],
+    "links": []
   },
   {
     "id": "project-10",
     "title": "Collision Avoidance Bot",
     "period": "2022",
-    "overview": "Autonomous robot with dynamic obstacle avoidance using proportional control.",
-    "details": {
-      "approach": "Ultrasonic sensors with proportional control algorithms for real-time speed adjustment.",
-      "impact": "Safe adaptive navigation in variable environments.",
-      "skills": [
-        "Arduino",
-        "Ultrasonic Sensors",
-        "Control Systems",
-        "Robotics"
-      ],
-      "links": []
-    }
+    "bullets": [
+      {
+        "what": "Built an autonomous robot with dynamic obstacle avoidance",
+        "how": "using ultrasonic sensors and proportional control for real-time speed adjustment,",
+        "why": "for safe adaptive navigation in variable environments."
+      }
+    ],
+    "skills": ["Arduino", "Ultrasonic Sensors", "Control Systems", "Robotics"],
+    "links": []
   },
   {
     "id": "project-11",
     "title": "Automatic Result Collection Bot",
     "period": "2022",
-    "overview": "Selenium bot for automated academic result scraping and storage.",
-    "details": {
-      "approach": "Selenium WebDriver with structured storage logic for automated bulk data collection.",
-      "impact": "Eliminated manual data collection for large student batches.",
-      "skills": ["Python", "Selenium", "Web Scraping", "Automation"],
-      "links": []
-    }
+    "bullets": [
+      {
+        "what": "Built a Selenium bot to scrape and store academic results",
+        "how": "with WebDriver and structured storage logic for bulk collection,",
+        "why": "eliminating manual data collection for large student batches."
+      }
+    ],
+    "skills": ["Python", "Selenium", "Web Scraping", "Automation"],
+    "links": []
   },
   {
     "id": "project-12",
     "title": "Kaggle 2022 MLDS Survey Analysis",
     "period": "2022",
-    "overview": "EDA and Streamlit dashboard on global ML practitioner trends.",
-    "details": {
-      "approach": "Cleaned and augmented Kaggle survey data; built interactive visualizations in Streamlit.",
-      "impact": "Surfaced salary and technology adoption patterns across global ML practitioners.",
-      "skills": ["Pandas", "NumPy", "Matplotlib", "Seaborn", "Streamlit"],
-      "links": []
-    }
+    "bullets": [
+      {
+        "what": "Analyzed the Kaggle 2022 ML & DS survey",
+        "how": "by cleaning and augmenting the data and building interactive Streamlit visualizations,",
+        "why": "surfacing salary and technology adoption patterns among ML practitioners."
+      }
+    ],
+    "skills": ["Pandas", "NumPy", "Matplotlib", "Seaborn", "Streamlit"],
+    "links": []
   }
 ]

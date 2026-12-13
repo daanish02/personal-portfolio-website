@@ -1,51 +1,220 @@
 ---
 import contactData from '../data/contact.json';
+import GithubIcon from './GithubIcon.astro';
+import aboutData from '../data/about.json';
 ---
-<header class="header">
-    <nav class="nav container">
-        <span class="name">Danish Ahmed</span>
-        <a class="link" href="#experience">Experience</a>
-        <a class="link" href="#projects">Projects</a>
-        <a class="link" href="#credentials">Credentials</a>
-        <a class="link" href="#education">Education</a>
-        <a class="link" href="#leadership">Voluntary Work</a>
-        <a class="link" href="#skills">Skills</a>
-        <a class="link" href={contactData.github.url} target="_blank" rel="noopener noreferrer">Github</a>
+<header class="header" id="site-header">
+    <nav class="nav container" aria-label="Primary">
+        <a class="name" href="#top">Danish Ahmed</a>
+        <button class="menu" type="button" aria-expanded="false" aria-controls="site-links" aria-label="Menu">
+            <span class="bar"></span><span class="bar"></span>
+        </button>
+        <div class="links" id="site-links">
+            <p class="menu-tag">{aboutData.tagline}</p>
+            <a class="link" style="--i:0" href="#experience">Experience</a>
+            <a class="link" style="--i:1" href="#projects">Projects</a>
+            <a class="link" style="--i:2" href="#credentials">Credentials</a>
+            <a class="link" style="--i:3" href="#skills">Skills</a>
+            <a class="link gh" href={contactData.github.url} target="_blank" rel="noopener noreferrer" aria-label="GitHub"><GithubIcon size={20} /></a>
+            <p class="menu-note">{aboutData.interests.technical.slice(0, 3).join(', ')}</p>
+            <div class="menu-cta">
+                <a class="btn" href={`mailto:${contactData.email}`}>Get in touch</a>
+                <a class="btn btn-icon" href={contactData.github.url} target="_blank" rel="noopener noreferrer" aria-label="GitHub"><GithubIcon size={24} /></a>
+            </div>
+        </div>
     </nav>
 </header>
 
+<script>
+const header = document.getElementById('site-header');
+const menu = header?.querySelector<HTMLButtonElement>('.menu');
+const onScroll = () => header?.classList.toggle('scrolled', window.scrollY > 24);
+onScroll();
+window.addEventListener('scroll', onScroll, { passive: true });
+
+const setOpen = (open: boolean) => {
+    header?.classList.toggle('open', open);
+    document.documentElement.style.overflow = open ? 'hidden' : '';
+    menu?.setAttribute('aria-expanded', String(open));
+};
+menu?.addEventListener('click', () => setOpen(!header?.classList.contains('open')));
+header?.querySelectorAll('.links a').forEach((a) => a.addEventListener('click', () => setOpen(false)));
+document.addEventListener('keydown', (e) => { if (e.key === 'Escape') setOpen(false); });
+document.addEventListener('click', (e) => { if (!header?.contains(e.target as Node)) setOpen(false); });
+window.matchMedia('(min-width: 641px)').addEventListener('change', () => setOpen(false));
+
+const links = document.querySelectorAll<HTMLAnchorElement>('.link[href^="#"]');
+const map = new Map<string, HTMLAnchorElement>();
+links.forEach((a) => map.set(a.getAttribute('href')!.slice(1), a));
+const targets = ['experience', 'projects', 'credentials', 'education', 'leadership', 'skills']
+    .map((id) => document.getElementById(id)?.closest<HTMLElement>('.section') ?? null)
+    .filter(Boolean) as HTMLElement[];
+const idOf = (el: HTMLElement) => el.querySelector('.section-title')?.id ?? '';
+const alias: Record<string, string> = { education: 'credentials', leadership: 'credentials' };
+const spy = new IntersectionObserver((entries) => {
+    for (const e of entries) {
+        if (!e.isIntersecting) continue;
+        const id = idOf(e.target as HTMLElement);
+        const key = alias[id] ?? id;
+        links.forEach((a) => a.classList.remove('active'));
+        map.get(key)?.classList.add('active');
+    }
+}, { rootMargin: '-30% 0px -60% 0px' });
+targets.forEach((t) => spy.observe(t));
+</script>
+
 <style>
 .header {
-    padding-top: 40px;
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    margin: 0 calc(var(--gutter) * -1);
+    padding: 0 var(--gutter);
+    background: rgba(14, 17, 22, 0);
+    transition: background 300ms var(--ease-out), backdrop-filter 300ms var(--ease-out);
+}
+
+.header.scrolled, .header.open {
+    background: rgba(14, 17, 22, 0.78);
+    backdrop-filter: blur(16px) saturate(160%);
+    -webkit-backdrop-filter: blur(16px) saturate(160%);
 }
 
 .nav {
     display: flex;
-    flex-wrap: wrap;
-    align-items: baseline;
-    gap: 6px 16px;
-    padding-bottom: 28px;
-    border-bottom: 1px solid var(--line);
-    margin-bottom: 40px;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+    height: 68px;
 }
 
 .name {
     font-weight: 600;
     color: var(--text);
     font-size: 17px;
-    margin-right: 8px;
+    letter-spacing: -0.01em;
+    white-space: nowrap;
+}
+
+.links {
+    display: flex;
+    align-items: center;
+    gap: 28px;
 }
 
 .link {
     color: var(--muted);
-    font-size: 14px;
-    border: none;
-    text-decoration: none;
+    font-size: 14.5px;
+    white-space: nowrap;
+    padding-block: 12px;
     transition: color var(--transition-fast);
 }
+.link:hover, .link.active { color: var(--accent); }
+.gh { display: inline-flex; align-items: center; justify-content: center; min-width: 44px; }
 
-.link:hover {
-    color: var(--accent);
-    border-bottom: none;
+.menu, .menu-cta, .menu-tag, .menu-note { display: none; }
+
+@media (max-width: 640px) {
+    .nav { height: 60px; position: static; }
+    .header.open { background: var(--bg); backdrop-filter: none; -webkit-backdrop-filter: none; }
+
+    .menu {
+        display: inline-flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 6px;
+        width: 44px;
+        height: 44px;
+        margin-right: -10px;
+        background: none;
+        border: 0;
+        cursor: pointer;
+        color: var(--text);
+    }
+    .bar {
+        display: block;
+        width: 20px;
+        height: 2px;
+        border-radius: 1px;
+        background: currentColor;
+        transition: transform 300ms var(--ease-out);
+    }
+    .header.open .bar:first-child { transform: translateY(4px) rotate(45deg); }
+    .header.open .bar:last-child { transform: translateY(-4px) rotate(-45deg); }
+
+    /* Full sheet: solid ground, big left-aligned links that rise in one by one, actions pinned low */
+    .links {
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        height: calc(100dvh - 60px);
+        flex-direction: column;
+        align-items: flex-start;
+        justify-content: flex-start;
+        gap: 4px;
+        padding: 24px var(--gutter) max(32px, env(safe-area-inset-bottom));
+        background: var(--bg);
+        opacity: 0;
+        visibility: hidden;
+        transition: opacity 220ms var(--ease-out), visibility 220ms;
+    }
+    .header.open .links { opacity: 1; visibility: visible; }
+
+    .links > .link:not(.gh) {
+        font-size: 36px;
+        font-weight: 600;
+        letter-spacing: -0.03em;
+        line-height: 1.1;
+        color: var(--text);
+        padding-block: 10px;
+        width: auto;
+        opacity: 0;
+        transform: translateY(16px);
+        transition: opacity 320ms var(--ease-out), transform 420ms var(--ease-out), color var(--transition-fast);
+    }
+    .header.open .links > .link:not(.gh) {
+        opacity: 1;
+        transform: none;
+        transition-delay: calc(var(--i, 0) * 50ms + 60ms), calc(var(--i, 0) * 50ms + 60ms), 0ms;
+    }
+    .links > .link.active { color: var(--accent); }
+
+    .gh { display: none; }
+    .menu-tag {
+        display: block;
+        font-family: var(--font-mono);
+        font-size: 14px;
+        color: var(--accent);
+        margin-bottom: 12px;
+        opacity: 0;
+        transition: opacity 320ms var(--ease-out);
+    }
+    .menu-note {
+        display: block;
+        margin-top: auto;
+        margin-bottom: 20px;
+        max-width: 24ch;
+        font-size: 16px;
+        line-height: 1.5;
+        color: var(--dim);
+        opacity: 0;
+        transition: opacity 320ms var(--ease-out);
+    }
+    .header.open .menu-tag, .header.open .menu-note { opacity: 1; transition-delay: 120ms; }
+    .menu-cta {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        opacity: 0;
+        transform: translateY(16px);
+        transition: opacity 320ms var(--ease-out), transform 420ms var(--ease-out);
+    }
+    .header.open .menu-cta { opacity: 1; transform: none; transition-delay: 300ms; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .links, .links > .link, .menu-cta, .bar { transition-duration: 1ms !important; transition-delay: 0ms !important; transform: none !important; }
 }
 </style>

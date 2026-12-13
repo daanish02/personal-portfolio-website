@@ -1,15 +1,15 @@
 {
   "name": "Danish Ahmed",
-  "tagline": "AI Engineer",
+  "tagline": "Senior AI Lead",
   "intro": [
-    "I design and build scalable, secure end-to-end systems that turn data and AI into measurable business outcomes. My work focuses on architecting reliable, production-grade solutions that solve complex, real-world problems."
+    "I build AI systems that hold up in production: agents, data platforms and the infrastructure behind them, with the evals, guardrails and human approval that make them safe to trust."
   ],
   "interests": {
     "technical": [
-      "Artificial Intelligence",
-      "Machine Learning & Deep Learning",
-      "LLMs & Agentic AI",
-      "System Design & Architecture",
+      "Agentic AI & LLM Systems",
+      "Data Platforms & System Design",
+      "ML & Deep Learning",
+      "Cloud & Infrastructure",
       "Computer Vision, Robotics & IoT"
     ]
   }

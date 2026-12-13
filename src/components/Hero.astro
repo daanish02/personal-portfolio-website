@@ -1,108 +1,88 @@
 ---
 import aboutData from '../data/about.json';
 import contactData from '../data/contact.json';
+import GithubIcon from './GithubIcon.astro';
 ---
 
-<section class="hero container">
-    <h1 class="name">{aboutData.name}</h1>
-    <p class="tagline">{aboutData.tagline}</p>
-    <p class="intro">{aboutData.intro[0]}</p>
-    <ul class="interests">
+<section class="hero container" id="top">
+    <p class="tagline rise" style="--i:0">{aboutData.tagline}</p>
+    <h1 class="name rise" style="--i:1">{aboutData.name}</h1>
+    <p class="intro rise" style="--i:2">{aboutData.intro[0]}</p>
+    <ul class="interests rise" style="--i:3">
         {aboutData.interests.technical.map(item => (
             <li>{item}</li>
         ))}
     </ul>
-    <div class="contact">
-        <a href={`mailto:${contactData.email}`}>{contactData.email}</a>
-        <span class="sep">·</span>
-        <a href={contactData.github.url} target="_blank" rel="noopener noreferrer">GitHub</a>
+    <div class="actions rise" style="--i:4">
+        <a class="btn" href={`mailto:${contactData.email}`}>Get in touch</a>
+        <a class="btn btn-icon" href={contactData.github.url} target="_blank" rel="noopener noreferrer" aria-label="GitHub"><GithubIcon size={24} /></a>
     </div>
 </section>
 
 <style>
 .hero {
-    padding-top: 36px;
-    padding-bottom: 32px;
-    border-bottom: 1px solid var(--line);
-    margin-bottom: 8px;
+    min-height: min(86vh, 880px);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding-block: 48px 32px;
 }
 
-.name {
-    font-size: 28px;
-    font-weight: 700;
-    color: var(--text);
-    letter-spacing: -0.02em;
-    margin-bottom: 4px;
+.rise {
+    animation: rise 700ms var(--ease-out) both;
+    animation-delay: calc(var(--i, 0) * 70ms);
+}
+@keyframes rise {
+    from { transform: translateY(20px); }
 }
 
 .tagline {
     font-family: var(--font-mono);
-    font-size: 13px;
+    font-size: 15px;
     color: var(--accent);
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
     margin-bottom: 20px;
 }
 
+.name {
+    font-size: clamp(52px, 9vw, 104px);
+    font-weight: 700;
+    line-height: 0.95;
+    letter-spacing: -0.045em;
+    color: var(--text);
+    margin-bottom: 40px;
+}
+
 .intro {
-    color: var(--muted);
-    font-size: 15px;
-    line-height: 1.7;
-    margin-bottom: 20px;
+    color: var(--text);
+    font-size: clamp(18px, 2vw, 22px);
+    line-height: 1.55;
+    max-width: 34em;
+    margin-bottom: 32px;
 }
 
 .interests {
     list-style: none;
     display: flex;
     flex-wrap: wrap;
-    gap: 8px 0;
-    margin-bottom: 24px;
+    gap: 8px 40px;
+    margin-bottom: 40px;
+    max-width: 46em;
 }
 
 .interests li {
-    position: relative;
-    padding-left: 20px;
     color: var(--muted);
-    font-size: 14px;
-    flex-basis: 50%;
+    font-size: 15.5px;
 }
 
-.interests li::before {
-    content: "–";
-    position: absolute;
-    left: 0;
-    color: var(--dim);
-}
-
-.contact {
+.actions {
     display: flex;
     align-items: center;
-    gap: 10px;
     flex-wrap: wrap;
+    gap: 12px 12px;
 }
 
-.contact a {
-    font-family: var(--font-mono);
-    font-size: 13px;
-    color: var(--muted);
-    border-bottom: none;
-}
-
-.contact a:first-child {
-    color: var(--accent);
-}
-
-.contact a:hover {
-    color: var(--text);
-    border-bottom: none;
-}
-
-.sep {
-    color: var(--dim);
-    font-size: 13px;
-}
 
 @media (max-width: 480px) {
-    .interests li { flex-basis: 100%; }
+    .interests { flex-direction: column; gap: 4px; }
 }
 </style>

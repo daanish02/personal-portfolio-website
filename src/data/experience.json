@@ -1,97 +1,100 @@
 [
   {
+    "id": "exp-erpo",
+    "title": "Senior AI Lead",
+    "subtitle": "ERPO Group",
+    "period": "Oct 2026 - Present",
+    "bullets": [
+      {
+        "what": "Led the design and build of a multi-tenant HQ platform for the group's e-commerce brands,",
+        "how": "where one FastAPI, Next.js and PostgreSQL deployment serves every brand's daily ad spend and revenue, scheduled reports and creative analysis, with brand data kept apart by the database itself,",
+        "why": "so a new brand is added in under a minute with no new code or copy of the system."
+      },
+      {
+        "what": "Built a read-only chat agent for plain-language questions",
+        "how": "that holds no database credential and reaches data only through an internal read-only MCP service, following the asker's access rights,",
+        "why": "so teams can query their own brand's data without exposing anything they shouldn't see."
+      },
+      {
+        "what": "Built Ad Studio, an AI Director agent on deepagents and LangGraph that turns a client brief into short video ads,",
+        "how": "planning, writing and generating pictures, clips and voice through paid providers, editing in a locked sandbox and booking every paid call in a ledger,",
+        "why": "while editors watch and steer each run from a Next.js website, with human approval gates along the way."
+      },
+      {
+        "what": "Built a learning loop and approval gates around the Director",
+        "how": "where lessons wait for a person's OK, memory keeps a versioned history, and a step goes ahead on trust only after 10 clean approvals in a row for a brand, asking again after any change,",
+        "why": "so autonomy is earned per brand instead of assumed."
+      },
+      {
+        "what": "Made the sandbox fleet safe to share",
+        "how": "with a memory guard, a fair waiting line, idle boxes freed under memory pressure and a per-box usage log, plus a QA release gate that drives read-only flows before each deploy,",
+        "why": "fitting more boxes safely on one host."
+      },
+      {
+        "what": "Rebuilt the legacy portal's profit and loss engine",
+        "how": "in the new platform and checked it against the legacy engine's figures, alongside a Budget Guard agent skill that explains its checks with cited sources."
+      },
+      {
+        "what": "Set up the cloud and quality foundations for both systems",
+        "how": "with Terraform and Ansible on AWS, Grafana dashboards kept as code, and automated checks (lint, types, import layering, tests) on every commit."
+      }
+    ]
+  },
+  {
     "id": "exp-0",
     "title": "AI Engineer",
     "subtitle": "Deriv",
-    "period": "Jul 2026 - Present",
-    "overview": "Building AI and automation systems that eliminate manual operational bottlenecks and improve engineering reliability.",
-    "details": {
-      "approach": "Built an end-to-end agentic pipeline that handles data access requests autonomously — gathering and consolidating requestor data, formatting output to organizational standards, and redacting third-party PII before routing the completed package for compliance review and sign-off. Separately, authored full technical documentation for an existing production system that had none; became the primary maintainer — triaging inbound issues from stakeholders, resolving defects directly, and escalating to the wider team where needed.",
-      "impact": "Data access request turnaround reduced from 7 days to under 15 minutes. Production system gained a documented, maintained baseline — stakeholder issues now routed and resolved systematically rather than ad hoc.",
-      "skills": [
-        "Python",
-        "Agentic AI",
-        "LLMs",
-        "NLP",
-        "MLOps",
-        "GCP",
-        "Docker",
-        "Kubernetes"
-      ],
-      "links": []
-    }
+    "period": "Jul 2026 - Aug 2026",
+    "bullets": [
+      {
+        "what": "Built an end-to-end agentic pipeline for data access requests",
+        "how": "that gathers requestor data, formats it to organizational standards and redacts third-party PII before compliance sign-off,",
+        "why": "cutting turnaround from 7 days to under 15 minutes."
+      },
+      {
+        "what": "Documented a production system that had no documentation and became its primary maintainer",
+        "how": "triaging stakeholder issues, resolving defects directly and escalating where needed,",
+        "why": "so issues are now routed and fixed systematically instead of ad hoc."
+      }
+    ]
   },
   {
     "id": "exp-omni",
-    "title": "AI Engineer",
+    "title": "Data & Automation Engineer",
     "subtitle": "OMNI Group",
     "period": "Apr 2026 - Jun 2026",
-    "overview": "First Data & AI team hire; built the company's entire data and reporting function from scratch on a 150+ table SQL database with millions of rows.",
-    "details": {
-      "approach": "Designed an executive arrears dashboard covering 3,000+ live cases with drill-down into arrears, catch-up balances, and assignment-stage pipeline. Built an API layer to serve query results to reporting tools, and engineered custom SQL logic with senior leadership to surface and reconcile cases not accounted for by existing systems.",
-      "impact": "Exposed £60K in previously untracked arrears and catch-up payments, tracked ~£500K in customer payments; dashboard adopted operationally by senior leadership and two business teams.",
-      "skills": ["SQL Server", "Node.js", "Power BI", "DAX", "Excel"],
-      "links": []
-    }
-  },
-  {
-    "id": "exp-2b",
-    "title": "AI Engineer",
-    "subtitle": "KingScote Informatics",
-    "period": "Feb 2025 - Mar 2026",
-    "overview": "Built and shipped AI-native backend systems and agentic pipelines spanning data infrastructure, production incident management, and enterprise AI tooling.",
-    "details": {
-      "approach": "Designed and built AI-native backend systems and agentic pipelines across multiple domains: a unified data access layer serving multiple sources through a single secured REST API; an automated incident analysis pipeline with timeline reconstruction, root cause analysis, and post-mortem generation; an agentic multi-platform content publishing system with human-in-the-loop approval; a conversational AI booking agent handling natural-language requests end-to-end; a multi-agent customer support triage system with RAG-powered responses; and a permission-aware enterprise knowledge assistant with role-based document retrieval and cited, auditable answers.",
-      "impact": "Unified data layer adopted across all operational teams, providing consistent access to both SQL and NoSQL sources through a single interface. Incident analysis turnaround reduced from 1 day of manual work to under 10 minutes, fully automated. Booking agent served ~3,000 customers weekly with 24/7 availability. Authorization and compliance constraints enforced at the infrastructure level — sensitive data filtered before reaching AI models.",
-      "skills": [
-        "Python",
-        "FastAPI",
-        "LangChain",
-        "LangGraph",
-        "LLMs",
-        "RAG",
-        "Pinecone",
-        "PostgreSQL",
-        "Redis",
-        "Docker"
-      ],
-      "links": []
-    }
-  },
-  {
-    "id": "exp-2",
-    "title": "Data Scientist",
-    "subtitle": "KingScote Informatics",
-    "period": "Nov 2024 - Jan 2025",
-    "overview": "Applied end-to-end ML pipelines to energy forecasting and clinical survival prediction, with emphasis on model interpretability and production-ready model evaluation.",
-    "details": {
-      "approach": "Built a time-series forecasting pipeline systematically comparing ARIMA, Prophet, and a stacked LSTM on 35K hourly energy demand records, with automated rolling-window backtesting and an interactive dashboard for model comparison and residual analysis. Separately, developed a clinical survival prediction model for post-HCT patients — benchmarked six ensemble and gradient boosting algorithms, optimized the best performer via Optuna with recall prioritized to minimize false negatives, and applied SHAP values and decision tree visualization for clinical interpretability. Conducted unsupervised patient clustering to surface sub-groups within the high-dimensional clinical dataset.",
-      "impact": "LSTM achieved 1% MAPE vs. ARIMA baseline — 83% forecasting error reduction. Post-HCT model achieved 0.94 recall and 0.80 precision after tuning; clustering surfaced clinically meaningful patient sub-groups consistent across multiple algorithms.",
-      "skills": [
-        "Python",
-        "LightGBM",
-        "XGBoost",
-        "Scikit-learn",
-        "PyTorch",
-        "SHAP",
-        "LSTM",
-        "ARIMA",
-        "Pandas"
-      ],
-      "links": []
-    }
+    "bullets": [
+      {
+        "what": "Built the company's entire data and reporting function from scratch as its first Data & AI hire,",
+        "how": "on a 150+ table SQL database with millions of rows."
+      },
+      {
+        "what": "Designed an executive arrears dashboard covering 3,000+ live cases",
+        "how": "with drill-down into arrears, catch-up balances and assignment-stage pipeline,",
+        "why": "now used operationally by senior leadership and two business teams."
+      },
+      {
+        "what": "Engineered custom SQL logic with senior leadership to reconcile cases existing systems missed,",
+        "how": "served to reporting tools through an API layer,",
+        "why": "exposing £60K of untracked arrears and catch-up payments and tracking ~£500K in customer payments."
+      }
+    ]
   },
   {
     "id": "exp-3",
     "title": "Teaching Assistant",
     "subtitle": "Delta Sigma Technologies",
     "period": "Jul 2022 - Aug 2022",
-    "overview": "Mentored 120 students in Python and applied ML across guided lab sessions.",
-    "details": {
-      "approach": "Ran labs on preprocessing, visualization, and ML algorithms; covered engineering-level mathematics in Python — calculus, linear algebra, and signal processing. Reviewed code and gave targeted feedback to improve correctness.",
-      "impact": "Students independently completed data analysis, ML, and applied mathematics assignments by end of cohort.",
-      "skills": ["Python", "Pandas", "NumPy", "Matplotlib", "Seaborn", "Scikit-learn", "SciPy", "SymPy"],
-      "links": []
-    }
+    "bullets": [
+      {
+        "what": "Mentored 120 students in Python and applied ML",
+        "how": "through labs on preprocessing, visualization, ML algorithms and engineering maths (calculus, linear algebra, signal processing),",
+        "why": "with students independently completing data analysis, ML and applied maths assignments by the end of the cohort."
+      },
+      {
+        "what": "Reviewed student code",
+        "how": "and gave targeted feedback to improve correctness."
+      }
+    ]
   }
 ]

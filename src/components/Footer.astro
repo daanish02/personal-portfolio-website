@@ -1,44 +1,44 @@
 ---
 import contactData from '../data/contact.json';
+import GithubIcon from './GithubIcon.astro';
 const year = new Date().getFullYear();
 ---
 <footer class="footer container">
-    <a href={`mailto:${contactData.email}`}>Email</a>
-    <a href={contactData.github.url} target="_blank" rel="noopener noreferrer">Github</a>
-    <span class="copy">© {year} Danish Ahmed</span>
+    <p class="cta reveal">Let's build something.</p>
+    <div class="actions reveal" style="--i:1">
+        <a class="btn" href={`mailto:${contactData.email}`}>Get in touch</a>
+        <a class="btn btn-icon" href={contactData.github.url} target="_blank" rel="noopener noreferrer" aria-label="GitHub"><GithubIcon size={24} /></a>
+    </div>
+    <p class="copy">© {year} Danish Ahmed</p>
 </footer>
 
 <style>
 .footer {
-    margin-top: 64px;
-    padding-top: 24px;
+    margin-top: clamp(96px, 14vw, 200px);
     padding-bottom: 48px;
-    border-top: 1px solid var(--line);
+}
+
+.cta {
+    font-size: clamp(36px, 7vw, 84px);
+    font-weight: 700;
+    letter-spacing: -0.04em;
+    line-height: 1;
+    color: var(--text);
+}
+
+.actions {
     display: flex;
-    flex-wrap: wrap;
-    gap: 16px;
     align-items: center;
+    flex-wrap: wrap;
+    gap: 12px 12px;
+    margin-top: 32px;
 }
 
-.footer a {
-    color: var(--muted);
-    font-size: 14px;
-    border: none;
-}
-
-.footer a:hover {
-    color: var(--accent);
-    border-bottom: none;
-}
 
 .copy {
+    margin-top: clamp(56px, 8vw, 96px);
     font-family: var(--font-mono);
-    font-size: 12px;
+    font-size: 13px;
     color: var(--dim);
-    margin-left: auto;
-}
-
-@media (max-width: 560px) {
-    .copy { margin-left: 0; }
 }
 </style>

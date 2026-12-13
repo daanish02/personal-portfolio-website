@@ -1,6 +1,7 @@
 ---
 import '../styles/globals.css';
 import Footer from '../components/Footer.astro';
+import Header from '../components/Header.astro';
 import StarField from '../components/StarField.astro';
 
 interface Props {
@@ -9,8 +10,8 @@ interface Props {
 }
 
 const {
-    title = 'Danish Ahmed | AI Engineer',
-    description = 'Portfolio of Danish Ahmed — AI Engineer building scalable, production-grade AI systems.',
+    title = 'Danish Ahmed | Senior AI Lead',
+    description = 'Portfolio of Danish Ahmed - Senior AI Lead building scalable, production-grade AI systems.',
 } = Astro.props;
 
 ---
@@ -21,15 +22,28 @@ const {
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title}</title>
     <meta name="description" content={description} />
-    <meta name="keywords" content="Danish Ahmed, AI Engineer, Portfolio, Agentic AI" />
+    <meta name="keywords" content="Danish Ahmed, Senior AI Lead, AI Engineer, Portfolio, Agentic AI" />
     <meta name="author" content="Danish Ahmed" />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content="https://danishahmed.me" />
     <meta property="og:type" content="website" />
+    <meta property="og:image" content="https://danishahmed.me/og.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content="https://danishahmed.me/og.png" />
+    <meta name="theme-color" content="#0E1116" />
+    <link rel="canonical" href="https://danishahmed.me/" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="" />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400..700&family=JetBrains+Mono:wght@400;500&display=swap" media="print" onload="this.media='all'" />
+    <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400..700&family=JetBrains+Mono:wght@400;500&display=swap" /></noscript>
+    <script is:inline>document.documentElement.classList.add('js');</script>
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-8VB8RNRBP7"></script>
     <script>
         window.dataLayer = window.dataLayer || [];
@@ -40,9 +54,23 @@ const {
 </head>
 <body>
     <StarField />
+    <Header />
     <main>
         <slot />
     </main>
     <Footer />
+    <script>
+        const items = document.querySelectorAll<HTMLElement>('.reveal');
+        if ('IntersectionObserver' in window) {
+            const io = new IntersectionObserver((entries) => {
+                for (const e of entries) {
+                    if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+                }
+            }, { rootMargin: '0px 0px -8% 0px', threshold: 0.05 });
+            items.forEach((el) => io.observe(el));
+        } else {
+            items.forEach((el) => el.classList.add('in'));
+        }
+    </script>
 </body>
 </html>

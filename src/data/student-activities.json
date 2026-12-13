@@ -4,43 +4,53 @@
     "title": "Vice Chair",
     "organization": "IEEE Computer Society SB, MJCET",
     "period": "Jul 2024 - Jun 2025",
-    "overview": "Assisted the chair in organizing technical events, workshops, and coordinating teams across initiatives.",
-    "details": {
-      "impact": "Improved event quality and team performance through structured workflows across multiple initiatives.",
-      "links": []
-    }
+    "bullets": [
+      {
+        "what": "Assisted the chair in organizing technical events and workshops",
+        "how": "and coordinated teams across initiatives,",
+        "why": "improving event quality and team performance through structured workflows."
+      }
+    ],
+    "links": []
   },
   {
     "id": "activity-2",
     "title": "Vice Chair",
     "organization": "The Robotics Centre, MJCET",
     "period": "Jul 2024 - Jun 2025",
-    "overview": "Led club operations and strategic planning to grow community engagement and streamline event execution.",
-    "details": {
-      "impact": "Improved club reach and participation through collaborative initiatives.",
-      "links": []
-    }
+    "bullets": [
+      {
+        "what": "Led club operations and strategic planning",
+        "how": "to grow community engagement and streamline event execution,",
+        "why": "improving club reach and participation through collaborative initiatives."
+      }
+    ],
+    "links": []
   },
   {
     "id": "activity-3",
     "title": "Technical Head",
     "organization": "The Robotics Centre, MJCET",
     "period": "Jul 2023 - Jun 2024",
-    "overview": "Led technical direction for robotics projects, workshops, and competition preparation.",
-    "details": {
-      "impact": "Executed workshops and achieved strong results at RoboVeda competitions.",
-      "links": []
-    }
+    "bullets": [
+      {
+        "what": "Led technical direction for robotics projects, workshops and competition preparation,",
+        "why": "executing workshops and achieving strong results at RoboVeda competitions."
+      }
+    ],
+    "links": []
   },
   {
     "id": "activity-4",
     "title": "Student Chief Editor",
     "organization": "Channel ECE",
     "period": "Dec 2023 - Nov 2024",
-    "overview": "Led editorial planning and publication of departmental newsletters (annual and monthly).",
-    "details": {
-      "impact": "Delivered consistent, timely releases under tight deadlines.",
-      "links": []
-    }
+    "bullets": [
+      {
+        "what": "Led editorial planning and publication of departmental newsletters (annual and monthly),",
+        "why": "delivering consistent, timely releases under tight deadlines."
+      }
+    ],
+    "links": []
   }
 ]

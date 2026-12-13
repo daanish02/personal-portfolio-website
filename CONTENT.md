@@ -4,19 +4,19 @@ All site content lives in `src/data/`. Edit the relevant JSON file, save, and th
 
 ---
 
-## Field rules (apply everywhere)
+## Entry format (experience, projects, credentials, voluntary work)
 
-| Field | Length | Rule |
-|---|---|---|
-| `overview` | 1 sentence | Shown in the collapsed row. Lead with the outcome or what it is. |
-| `approach` | 1–2 sentences | Key tech decisions only. No soft skills. |
-| `impact` | 1 sentence | The number. "Cut X from A to B" or "+23% engagement". |
-| `description` | 1–2 sentences | Use only when there's no approach/impact split. |
-| `skills[]` | 3–8 tags | Tool/tech names only. |
+Every entry looks the same: header (title, org, date), one "Details" toggle, then bullets and optional links.
+
+| Field | Rule |
+|---|---|
+| `bullets[]` | One sentence each, split into `what` / `how` / `why` (outcome). Parts render joined by spaces, so write consecutive clauses with their own punctuation. `how` and `why` optional. Never invent a metric. |
+| `links[]` | Optional `{ "label", "url" }`, shown under the bullets. |
+| `skills[]` | Projects only, kept in the file but not shown. |
 
 ---
 
-## Experience — `src/data/experience.json`
+## Experience - `src/data/experience.json`
 
 Add new jobs at the **top** of the array. Most recent first.
 
@@ -26,19 +26,21 @@ Add new jobs at the **top** of the array. Most recent first.
   "title": "Your Role",
   "subtitle": "Company Name",
   "period": "Mon YYYY - Present",
-  "overview": "One sentence: what you built and the headline outcome.",
-  "details": {
-    "approach": "Key tech stack and architectural decisions. 1-2 sentences.",
-    "impact": "The metric. Numbers preferred.",
-    "skills": ["Tool1", "Tool2", "Tool3"],
-    "links": []
-  }
+  "bullets": [
+    {
+      "what": "Built X",
+      "how": "using tools/approach,",
+      "why": "cutting A from B to C."
+    }
+  ]
 }
 ```
 
+Each bullet is one sentence split into what / how / why (outcome). The three parts render joined by spaces, so write them as consecutive clauses with their own punctuation. `how` and `why` are optional; never invent a metric. Bullets show under each entry's "Details" toggle. No stack tags on experience.
+
 ---
 
-## Projects — `src/data/projects.json`
+## Projects - `src/data/projects.json`
 
 **Always exactly 5 show on site** (code takes the first 5). The rest stay in the file as a bench.
 
@@ -51,19 +53,14 @@ Add new jobs at the **top** of the array. Most recent first.
   "id": "project-N",
   "title": "Short Name (3-5 words)",
   "period": "YYYY",
-  "overview": "One sentence: what it does + key metric.",
-  "details": {
-    "approach": "Key tech decisions. 1-2 sentences.",
-    "impact": "The number/outcome. 1 sentence.",
-    "skills": ["Tag1", "Tag2", "Tag3"],
-    "links": [{ "label": "Code", "url": "https://github.com/..." }]
-  }
+  "bullets": [{ "what": "Built X", "how": "using Y,", "why": "reaching Z." }],
+  "links": [{ "label": "Code", "url": "https://github.com/..." }]
 }
 ```
 
 ---
 
-## Leadership — `src/data/student-activities.json`
+## Leadership - `src/data/student-activities.json`
 
 Most recent / most senior first.
 
@@ -73,17 +70,14 @@ Most recent / most senior first.
   "title": "Role Title",
   "organization": "Org Name",
   "period": "Mon YYYY - Mon YYYY",
-  "overview": "One sentence: scope of responsibility.",
-  "details": {
-    "impact": "One sentence: what improved or was achieved.",
-    "links": []
-  }
+  "bullets": [{ "what": "Led X", "how": "by doing Y,", "why": "improving Z." }],
+  "links": []
 }
 ```
 
 ---
 
-## Credentials — `src/data/certifications.json`
+## Credentials - `src/data/certifications.json`
 
 ```json
 {
@@ -91,16 +85,14 @@ Most recent / most senior first.
   "title": "Certification Name",
   "issuer": "Issuing Body",
   "date": "YYYY",
-  "overview": "One sentence: what it covers.",
-  "details": {
-    "links": [{ "label": "Certificate", "url": "https://..." }]
-  }
+  "bullets": [{ "what": "Completed X", "how": "covering Y,", "why": "with Z." }],
+  "links": [{ "label": "Certificate", "url": "https://..." }]
 }
 ```
 
 ---
 
-## Education — `src/data/education.json`
+## Education - `src/data/education.json`
 
 Most recent first.
 
@@ -115,7 +107,7 @@ Most recent first.
 
 ---
 
-## Skills — `src/data/skills.json`
+## Skills - `src/data/skills.json`
 
 Add/remove items in the `skills` array. Icons are fetched automatically from SimpleIcons via the skill name.
 
@@ -130,7 +122,7 @@ If the icon doesn't load correctly, add an explicit URL:
 
 ---
 
-## About / Intro — `src/data/about.json`
+## About / Intro - `src/data/about.json`
 
 Edit `intro[0]` to change the lede paragraph. Update the bullets in `src/sections/Hero.tsx` directly (they're hardcoded since they're marketing copy, not structured data).
 
